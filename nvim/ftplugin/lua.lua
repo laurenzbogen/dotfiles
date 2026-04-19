@@ -1,0 +1,33 @@
+-- local root_markers = { '.luarc.json', '.luarc.jsonc', '.git' }
+-- local buffer = vim.api.nvim_buf_get_name(0)
+-- local paths = vim.fs.find(root_markers, { upward = true, path = vim.fn.fnamemodify(buffer, ':p:h'), })
+-- local root_dir = vim.fs.dirname(paths[1])
+--
+-- if root_dir then
+-- 	local settings = {
+-- 		Lua = {
+-- 			runtime = {
+-- 				version = "LuaJIT",
+-- 			},
+--
+-- 		},
+-- 	}
+--
+-- 	if not (vim.loop.fs_stat(root_dir .. '/.luarc.json') or vim.loop.fs_stat(root_dir .. '/.luarc.jsonc')) then
+-- 		settings = vim.tbl_deep_extend("force", settings, {
+-- 			Lua = {
+-- 				workspace = {
+-- 					checkThirdParty = false,
+-- 					library = vim.api.nvim_get_runtime_file("", true),
+-- 				}
+--
+-- 			}
+-- 		})
+-- 	end
+-- 	vim.lsp.start({
+-- 		cmd = { 'lua-language-server' },
+-- 		root_dir = root_dir,
+-- 		settings = settings,
+--
+-- 	})
+-- end
