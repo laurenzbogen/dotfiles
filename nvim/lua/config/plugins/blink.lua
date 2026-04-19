@@ -6,8 +6,8 @@ vim.pack.add({
     { src = "https://github.com/rafamadriz/friendly-snippets" },
 })
 
-require("blink.cmp").setup({
-    sources = {
-        default = { "lsp", "path", "snippets", "buffer" },
-    },
-})
+-- require("blink.cmp").setup({
+--     sources = {
+--         default = { "lsp", "path", "snippets", "buffer" },
+--     },
+-- })
