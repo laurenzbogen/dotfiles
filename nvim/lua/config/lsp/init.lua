@@ -1,11 +1,16 @@
 vim.pack.add {
     { src = 'https://github.com/neovim/nvim-lspconfig' },
+    { src = 'https://github.com/mason-org/mason.nvim' },
+    { src = 'https://github.com/mason-org/mason-lspconfig.nvim' },
 }
 
-vim.lsp.enable({
-    'lua_ls',
-    'rust_analyzer',
-    'basedpyright',
-})
+require("mason").setup()
+require("mason-lspconfig").setup {
+    ensure_installed = {
+        'lua_ls',
+        'rust_analyzer',
+        'basedpyright',
+    },
+}
 
 require('config.lsp.vue_ls')
